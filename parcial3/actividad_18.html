@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="es" data-base="../">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- =========================
+       EDITAR: TÍTULO Y DESCRIPCIÓN
+  ========================= -->
+  <title>Actividad 18 – La huella digital | Monica Lopez</title>
+  <meta name="description" content="Actividad 18 del Parcial 3 de CNO IV – Seguridad Informática: análisis forense de disco con Autopsy sobre el caso Hacking Case (Greg Schardt / Mr. Evil) del NIST.">
+  <meta name="author" content="Monica Isabel Lopez Alcocer">
+
+  <link href="../assets/img/favicon.png" rel="icon">
+  <link href="../assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Nunito+Sans:opsz,wght@6..12,300..800&display=swap" rel="stylesheet">
+
+  <link href="../assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="../assets/vendor/aos/aos.css" rel="stylesheet">
+  <link href="../assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+
+  <link href="../assets/css/grimorio.css" rel="stylesheet">
+</head>
+
+<body class="pagina">
+
+  <div class="fondo-magico" aria-hidden="true"></div>
+  <a class="salto-contenido" href="#contenido-principal">Saltar al contenido</a>
+
+  <div id="topbar-container"></div>
+  <div id="sidebar-container"></div>
+
+  <div class="contenido">
+    <main id="contenido-principal" tabindex="-1">
+
+      <header class="cabecera-pagina">
+        <div class="contenedor">
+          <span class="eyebrow">Parcial 3 · Actividad 18</span>
+          <h1>La huella digital</h1>
+          <p class="subtitulo">Análisis forense de disco con Autopsy: el caso Hacking Case del NIST</p>
+
+          <nav class="rastro rastro-centrado" aria-label="Ruta de navegación">
+            <ol>
+              <li><a href="../index.html">Inicio</a></li>
+              <li><a href="../parcial3.html">Parcial 3</a></li>
+              <li><span aria-current="page">Actividad 18</span></li>
+            </ol>
+          </nav>
+        </div>
+      </header>
+
+      <div class="contenedor">
+        <div class="actividad-layout">
+
+          <div class="actividad-principal">
+
+            <section class="seccion-actividad" id="introduccion" data-aos="fade-up">
+              <h2>Introducción</h2>
+              <p class="capitular">
+                El 20 de septiembre de 2004 se encontró abandonada una laptop <strong>Dell CPi</strong>, junto con
+                una tarjeta inalámbrica PCMCIA y una antena 802.11b casera. Se sospecha que el equipo se usó para
+                interceptar tráfico en hotspots públicos (Starbucks, T-Mobile) y robar números de tarjetas de
+                crédito y contraseñas (<em>carding</em>), por parte de <strong>Greg Schardt</strong>, conocido en
+                línea como <strong>"Mr. Evil"</strong>. El presente análisis usó <strong>Autopsy</strong> sobre la
+                imagen del disco (caso <em>Hacking Case</em> del NIST/CFReDS) para buscar elementos que vinculen la
+                computadora con el sospechoso.
+              </p>
+            </section>
+
+            <section class="seccion-actividad" id="objetivo" data-aos="fade-up">
+              <h2>Objetivo</h2>
+              <p>
+                Realizar un análisis forense de la imagen de disco del equipo abandonado con Autopsy, verificando
+                primero la integridad de la evidencia, para identificar el sistema operativo, su propietario
+                registrado, las cuentas de usuario configuradas y la cronología de uso del equipo, contrastando
+                cada hallazgo contra las hipótesis del caso.
+              </p>
+              <figure class="evidencia">
+                <a href="../assets/img/evidencias/parcial3/act18-captura-1.png" class="glightbox" data-gallery="act18"
+                  data-title="Captura 1" data-description="Carpeta Act18 con los ocho segmentos, de SCHARDT.001 a SCHARDT.008">
+                  <img src="../assets/img/evidencias/parcial3/act18-captura-1.png" alt="Explorador de Windows mostrando los ocho segmentos SCHARDT.001 a SCHARDT.008" loading="lazy">
+                </a>
+                <figcaption>La evidencia es una imagen cruda (dd/raw) dividida en ocho segmentos, SCHARDT.001 a .008</figcaption>
+              </figure>
+            </section>
+
+            <section class="seccion-actividad" id="integridad" data-aos="fade-up">
+              <h2>Verificación de integridad</h2>
+              <p>
+                Se creó el caso <strong>INV01UPSLP</strong> en Autopsy y se importó <code>SCHARDT.001</code> como
+                <em>Disk Image or VM File</em>, indicando la zona horaria del equipo (US/Central) y el hash MD5 de
+                adquisición publicado por el NIST, para que Autopsy lo comparara con el que calcula al analizar.
+              </p>
+              <figure class="evidencia">
+                <a href="../assets/img/evidencias/parcial3/act18-captura-9.png" class="glightbox" data-gallery="act18"
+                  data-title="Captura 9" data-description="Summary › Container: tamaño de la imagen y hash MD5">
+                  <img src="../assets/img/evidencias/parcial3/act18-captura-9.png" alt="Resumen de la fuente de datos mostrando el tamaño 4.87 GB y el hash MD5 de la imagen" loading="lazy">
+                </a>
+                <figcaption>La imagen pesa 4.87 GB y su hash MD5 es AEE4FCD9301C03B3B054623CA261959A</figcaption>
+              </figure>
+              <p>
+                El módulo <em>Data Source Integrity</em> no generó ninguna alerta de <code>Verification Failed</code>,
+                por lo que el hash de adquisición y el calculado coinciden: la imagen no fue alterada y los ocho
+                segmentos están completos y en orden. Esta "huella digital" de la evidencia es lo que permite que
+                el análisis tenga valor ante una autoridad.
+              </p>
+            </section>
+
+            <section class="seccion-actividad" id="sistema" data-aos="fade-up">
+              <h2>Sistema operativo y propietario</h2>
+              <p>
+                El módulo <em>Recent Activity</em> interpretó la colmena del registro <code>SOFTWARE</code> y
+                generó el artefacto <strong>Operating System Information</strong>.
+              </p>
+              <figure class="evidencia">
+                <a href="../assets/img/evidencias/parcial3/act18-captura-10.png" class="glightbox" data-gallery="act18"
+                  data-title="Captura 10" data-description="Operating System Information: Microsoft Windows XP y propietario Greg Schardt">
+                  <img src="../assets/img/evidencias/parcial3/act18-captura-10.png" alt="Artefacto Operating System Information mostrando Microsoft Windows XP y el propietario Greg Schardt" loading="lazy">
+                </a>
+                <figcaption>Operating System Information: Microsoft Windows XP, propietario Greg Schardt</figcaption>
+              </figure>
+              <p>
+                La computadora usaba <strong>Microsoft Windows XP</strong> (versión 5.1, build 2600), instalado el
+                <strong>19 de agosto de 2004</strong> (valor <code>InstallDate</code>), apenas un mes antes del
+                hallazgo del equipo. En la misma llave <code>CurrentVersion</code> de la colmena SOFTWARE aparece el
+                dato más directo del caso.
+              </p>
+              <figure class="evidencia">
+                <a href="../assets/img/evidencias/parcial3/act18-captura-13.png" class="glightbox" data-gallery="act18"
+                  data-title="Captura 13" data-description="CurrentVersion (SOFTWARE): RegisteredOwner = Greg Schardt">
+                  <img src="../assets/img/evidencias/parcial3/act18-captura-13.png" alt="Visor de registro mostrando RegisteredOwner = Greg Schardt en la llave CurrentVersion" loading="lazy">
+                </a>
+                <figcaption>CurrentVersion (SOFTWARE): el propietario registrado del equipo es Greg Schardt</figcaption>
+              </figure>
+            </section>
+
+            <section class="seccion-actividad" id="zona-horaria" data-aos="fade-up">
+              <h2>Zona horaria</h2>
+              <p>
+                La colmena <code>SYSTEM</code> guarda la configuración regional en
+                <code>TimeZoneInformation</code>.
+              </p>
+              <figure class="evidencia">
+                <a href="../assets/img/evidencias/parcial3/act18-captura-12.png" class="glightbox" data-gallery="act18"
+                  data-title="Captura 12" data-description="TimeZoneInformation (SYSTEM): Bias 360, ActiveTimeBias 300">
+                  <img src="../assets/img/evidencias/parcial3/act18-captura-12.png" alt="Visor de registro mostrando la llave TimeZoneInformation con Central Standard Time" loading="lazy">
+                </a>
+                <figcaption>TimeZoneInformation: el equipo estaba configurado en Central Standard Time (UTC-6 / UTC-5 en horario de verano)</figcaption>
+              </figure>
+              <p>
+                El equipo estaba en la <strong>zona horaria central de Estados Unidos</strong>, consistente con un
+                usuario ubicado en esa región, donde operaban los hotspots de Starbucks y T-Mobile mencionados por
+                los asociados del sospechoso.
+              </p>
+            </section>
+
+            <section class="seccion-actividad" id="alias" data-aos="fade-up">
+              <h2>El alias "Mr. Evil"</h2>
+              <p>
+                La llave <code>Winlogon</code> de la colmena SOFTWARE guarda la cuenta que inicia sesión de forma
+                predeterminada.
+              </p>
+              <figure class="evidencia">
+                <a href="../assets/img/evidencias/parcial3/act18-captura-15.png" class="glightbox" data-gallery="act18"
+                  data-title="Captura 15" data-description="Winlogon (SOFTWARE): DefaultUserName = Mr. Evil">
+                  <img src="../assets/img/evidencias/parcial3/act18-captura-15.png" alt="Visor de registro mostrando DefaultUserName = Mr. Evil en la llave Winlogon" loading="lazy">
+                </a>
+                <figcaption>Winlogon: la cuenta predeterminada de inicio de sesión es Mr. Evil, el alias en línea del sospechoso</figcaption>
+              </figure>
+              <p>
+                Esto conecta en el mismo equipo las dos piezas que antes estaban separadas: el <strong>nombre
+                real</strong> registrado al instalar Windows (Greg Schardt) y el <strong>alias</strong> con el que
+                operaba en línea (Mr. Evil).
+              </p>
+            </section>
+
+            <section class="seccion-actividad" id="cuentas" data-aos="fade-up">
+              <h2>Cuentas y cronología de apagado</h2>
+              <p>
+                La colmena <code>SAM</code> lista las cuentas locales del equipo.
+              </p>
+              <figure class="evidencia">
+                <a href="../assets/img/evidencias/parcial3/act18-captura-17.png" class="glightbox" data-gallery="act18"
+                  data-title="Captura 17" data-description="SAM › Domains › Account › Users: cinco subllaves, una por cuenta">
+                  <img src="../assets/img/evidencias/parcial3/act18-captura-17.png" alt="Visor de registro mostrando las cinco subllaves de cuentas en SAM Domains Account Users" loading="lazy">
+                </a>
+                <figcaption>SAM: cinco cuentas registradas en el equipo</figcaption>
+              </figure>
+              <table>
+                <thead>
+                  <tr><th>Cuenta</th><th>RID</th><th>Origen</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Administrator</td><td>500</td><td>Sistema</td></tr>
+                  <tr><td>Guest</td><td>501</td><td>Sistema</td></tr>
+                  <tr><td>HelpAssistant</td><td>1000</td><td>Sistema</td></tr>
+                  <tr><td>SUPPORT_388945a0</td><td>1002</td><td>Sistema</td></tr>
+                  <tr><td><strong>Mr. Evil</strong></td><td>1003</td><td><strong>Usuario</strong></td></tr>
+                </tbody>
+              </table>
+              <p>
+                De las 5 cuentas, 4 las crea Windows XP automáticamente; la única cuenta creada por una persona es
+                <strong>Mr. Evil</strong>. Por último, el valor <code>ShutdownTime</code> de la colmena SYSTEM
+                marca el último apagado correcto del equipo.
+              </p>
+              <figure class="evidencia">
+                <a href="../assets/img/evidencias/parcial3/act18-captura-16.png" class="glightbox" data-gallery="act18"
+                  data-title="Captura 16" data-description="Windows (SYSTEM): ShutdownTime">
+                  <img src="../assets/img/evidencias/parcial3/act18-captura-16.png" alt="Visor de registro mostrando el valor binario ShutdownTime en la llave Windows de SYSTEM" loading="lazy">
+                </a>
+                <figcaption>ShutdownTime: el equipo se apagó por última vez el 27 de agosto de 2004</figcaption>
+              </figure>
+              <table>
+                <thead>
+                  <tr><th>Fecha (hora local CDT)</th><th>Evento</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>19/08/2004 17:48</td><td>Instalación de Windows XP a nombre de Greg Schardt</td></tr>
+                  <tr><td>19/08 – 27/08/2004</td><td>Periodo de uso del equipo con la cuenta Mr. Evil</td></tr>
+                  <tr><td>27/08/2004 10:46</td><td>Último apagado registrado</td></tr>
+                  <tr><td>20/09/2004</td><td>Hallazgo del equipo abandonado</td></tr>
+                </tbody>
+              </table>
+              <p>
+                El equipo se usó solo ocho días y después permaneció apagado 24 días hasta ser encontrado,
+                consistente con un abandono deliberado y no con una pérdida reciente.
+              </p>
+            </section>
+
+            <section class="seccion-actividad" id="analisis" data-aos="fade-up">
+              <h2>Contraste de hipótesis</h2>
+              <table>
+                <thead>
+                  <tr><th>Hipótesis</th><th>Evidencia en la imagen</th><th>Valoración</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>El equipo pertenece a Greg Schardt</td><td>RegisteredOwner = Greg Schardt</td><td>Confirmada (indirecta)</td></tr>
+                  <tr><td>Schardt usa el alias "Mr. Evil"</td><td>Única cuenta de usuario y login predeterminado: Mr. Evil</td><td>Confirmada (indirecta)</td></tr>
+                  <tr><td>El usuario operaba en EE. UU.</td><td>Zona horaria Central (CDT, UTC-5)</td><td>Consistente</td></tr>
+                  <tr><td>Integridad de la evidencia</td><td>MD5 de adquisición = MD5 calculado</td><td>Confirmada</td></tr>
+                  <tr><td>Uso del equipo para piratería</td><td>Archivo nbtscan hallado; falta revisar programas</td><td>Indicio, pendiente</td></tr>
+                  <tr><td>Intercepción de tráfico en hotspots</td><td>Hardware inalámbrico hallado junto al equipo</td><td>Pendiente</td></tr>
+                </tbody>
+              </table>
+              <p>
+                Ningún hallazgo prueba por sí solo quién usó la computadora, pero juntos construyen un caso sólido:
+                el nombre real y el alias del sospechoso aparecen en el mismo equipo, la zona horaria ubica al
+                usuario donde operaban los hotspots señalados, y la cronología (instalado, usado ocho días y
+                abandonado) es compatible con un equipo dedicado a una actividad ilícita puntual.
+              </p>
+            </section>
+
+            <section class="seccion-actividad" id="aprendizajes" data-aos="fade-up">
+              <h2>Aprendizajes obtenidos</h2>
+              <ul class="lista-objetivos">
+                <li>Aprendí a usar Autopsy siguiendo una metodología estructurada (ISO/IEC 27037, NIST SP 800-86): crear el caso, verificar el hash antes de analizar y documentar cada paso para preservar la cadena de custodia.</li>
+                <li>Reforcé que datos como el propietario registrado o la zona horaria son evidencia indirecta, porque el usuario los captura o configura, y deben corroborarse con una segunda fuente (el artefacto de Autopsy y el visor de registro).</li>
+                <li>Comprendí que un caso forense se construye por correlación: ningún hallazgo aislado prueba la autoría, pero el conjunto de indicios (nombre, alias, zona horaria, cronología) sí sostiene una hipótesis sólida.</li>
+              </ul>
+            </section>
+
+            <section class="seccion-actividad" id="conclusion" data-aos="fade-up">
+              <h2>Conclusión</h2>
+              <blockquote class="quote">
+                El análisis forense con Autopsy permitió responder las preguntas asignadas a partir de la imagen de
+                disco de la laptop abandonada: la evidencia es íntegra y corresponde a un equipo con Windows XP,
+                instalado y apagado en el lapso de ocho días, registrado a nombre de Greg Schardt y con una sola
+                cuenta de usuario, Mr. Evil. Estos hallazgos vinculan la computadora con el sospechoso, aunque aún
+                son pruebas indirectas: la metodología —verificar el hash, trabajar sobre una copia y corroborar
+                cada dato— es lo que permite que la huella digital de un cibercriminal se convierta en prueba válida.
+              </blockquote>
+            </section>
+
+            <nav data-nav-actividad data-parcial="3" data-actividad="18" aria-label="Navegación entre actividades"></nav>
+
+          </div>
+
+          <aside class="actividad-lateral">
+
+            <div class="ficha-lateral">
+              <h2>Datos de la actividad</h2>
+              <ul class="lista-datos">
+                <li>
+                  <span class="etiqueta">Materia</span>
+                  <span class="valor">CNO IV · Programación WAP</span>
+                </li>
+                <li>
+                  <span class="etiqueta">Tema</span>
+                  <span class="valor">Forense de disco · Autopsy</span>
+                </li>
+                <li>
+                  <span class="etiqueta">Caso</span>
+                  <span class="valor">Hacking Case (NIST/CFReDS)</span>
+                </li>
+                <li>
+                  <span class="etiqueta">Entregable</span>
+                  <span class="valor">Informe de análisis forense (PDF)</span>
+                </li>
+              </ul>
+            </div>
+
+            <nav class="ficha-lateral indice-pagina" data-indice aria-label="Índice de la página">
+              <h2>En esta página</h2>
+              <ol>
+                <li><a href="#introduccion">Introducción</a></li>
+                <li><a href="#integridad">Verificación de integridad</a></li>
+                <li><a href="#sistema">Sistema y propietario</a></li>
+                <li><a href="#zona-horaria">Zona horaria</a></li>
+                <li><a href="#alias">El alias "Mr. Evil"</a></li>
+                <li><a href="#cuentas">Cuentas y cronología</a></li>
+                <li><a href="#analisis">Contraste de hipótesis</a></li>
+                <li><a href="#conclusion">Conclusión</a></li>
+              </ol>
+            </nav>
+
+            <div class="ficha-lateral tarjeta-descarga">
+              <span class="icono-pdf" aria-hidden="true"><i class="bi bi-file-earmark-text"></i></span>
+              <h3>PDF de la actividad</h3>
+
+              <a class="boton" href="../assets/pdf/parcial3/Act18.pdf" download>
+                <i class="bi bi-download" aria-hidden="true"></i>
+                Descargar PDF
+              </a>
+            </div>
+
+          </aside>
+
+        </div>
+      </div>
+
+    </main>
+
+    <div id="footer-container"></div>
+  </div>
+
+  <a href="#" id="subir" class="subir" aria-label="Volver arriba">
+    <i class="bi bi-arrow-up-short" aria-hidden="true"></i>
+  </a>
+
+  <script src="../assets/vendor/aos/aos.js"></script>
+  <script src="../assets/vendor/glightbox/js/glightbox.min.js"></script>
+  <script src="../assets/js/portafolio-data.js"></script>
+  <script src="../assets/js/site.js"></script>
+  <script src="../assets/js/vendor-fallback.js"></script>
+
+</body>
+
+</html>

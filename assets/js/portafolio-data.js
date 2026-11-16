@@ -115,6 +115,20 @@ window.PORTAFOLIO = {
           archivo: "actividad_17.html",
           descripcion: "Análisis forense de memoria volátil con Volatility sobre el caso OtterCTF: contraseña en texto claro, dirección IP, servidor remoto, correos y la cartera de Bitcoin de un ransomware, a partir de un solo volcado de RAM.",
           publicada: true
+        },
+        {
+          numero: 18,
+          titulo: "La huella digital",
+          archivo: "actividad_18.html",
+          descripcion: "Análisis forense de disco con Autopsy sobre el caso Hacking Case del NIST: verificación de integridad, sistema operativo, propietario registrado y el alias \"Mr. Evil\" vinculado al sospechoso Greg Schardt.",
+          publicada: true
+        },
+        {
+          numero: 19,
+          titulo: "Los primeros minutos cuentan",
+          archivo: "actividad_19.html",
+          descripcion: "Adquisición de evidencia en caliente (live response) con cmd y PowerShell sobre dos equipos Windows 11: servicios, cuentas, conexiones de red y un script remoto ejecutado en memoria detectado en el historial de PowerShell.",
+          publicada: true
         }
       ]
     }
