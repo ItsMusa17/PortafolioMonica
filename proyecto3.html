@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="es" data-base="./">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- =========================
+       EDITAR: TÍTULO Y DESCRIPCIÓN
+  ========================= -->
+  <title>Proyecto – PR03: Operación Narcos, Expediente Kowhai | Monica Lopez</title>
+  <meta name="description" content="Proyecto integrador de CNO IV – Seguridad Informática: análisis forense de disco con Autopsy sobre el caso 2019 Narcos de Digital Corpora, vinculando una computadora con la planeación de un ingreso de drogas.">
+  <meta name="author" content="Monica Isabel Lopez Alcocer">
+
+  <link href="assets/img/favicon.png" rel="icon">
+  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Nunito+Sans:opsz,wght@6..12,300..800&display=swap" rel="stylesheet">
+
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
+  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+
+  <link href="assets/css/grimorio.css" rel="stylesheet">
+</head>
+
+<body class="pagina proyecto-page">
+
+  <div class="fondo-magico" aria-hidden="true"></div>
+  <a class="salto-contenido" href="#contenido-principal">Saltar al contenido</a>
+
+  <div id="topbar-container"></div>
+  <div id="sidebar-container"></div>
+
+  <div class="contenido">
+    <main id="contenido-principal" tabindex="-1">
+
+      <div class="contenedor">
+
+        <!-- =========================================================
+             LIENZO DEL PROYECTO (todo el diseño especial va aquí dentro)
+        ========================================================= -->
+        <div class="pr-shell" data-aos="fade-up">
+
+          <!-- ---------- HERO ---------- -->
+          <header>
+            <span class="pr-eyebrow"><i class="bi bi-stars"></i> Proyecto integrador · CNO IV</span>
+            <h1 class="pr-titulo">PR03 — Operación Narcos: <em>Expediente Kowhai</em></h1>
+            <p class="pr-lema">
+              El análisis forense de un solo disco con Autopsy, cruzando registro de Windows, historial web,
+              metadatos de imágenes y Windows Timeline, hasta reconstruir cinco días de planeación de un ingreso de
+              drogas: de dónde salió el vuelo, a dónde se entregaba y con qué se pensaba ocultar la evidencia.
+            </p>
+
+            <div class="pr-chips">
+              <div class="pr-chip"><i class="bi bi-hdd"></i><div><b>Evidencia</b><span>Imagen forense Narcos-1 (SK-DESKTOP)</span></div></div>
+              <div class="pr-chip"><i class="bi bi-person-badge"></i><div><b>Perfil</b><span>Steve · único usuario del equipo</span></div></div>
+              <div class="pr-chip"><i class="bi bi-calendar-range"></i><div><b>Periodo activo</b><span>29 ene – 2 feb 2019 (NZDT)</span></div></div>
+              <div class="pr-chip"><i class="bi bi-search"></i><div><b>Herramienta</b><span>Autopsy 4.23.1</span></div></div>
+            </div>
+          </header>
+
+          <div class="pr-regla"></div>
+
+          <!-- ---------- SOBRE EL PROYECTO ---------- -->
+          <section class="pr-grid">
+            <div class="pr-bloque">
+              <h2><span class="pr-num">I.</span> Sobre el proyecto</h2>
+              <p>
+                Una operación de inteligencia alertó a Nueva Zelanda sobre el posible ingreso de sustancias ilícitas.
+                En el aeropuerto de Wellington se interceptó a dos personas procedentes de Australia con un
+                kilogramo de metanfetamina; señalaron dos puntos de entrega, la biblioteca de Eastbourne y un
+                inmueble en Petone, donde se aseguró una computadora relacionada con <strong>Steve Kowhai</strong>.
+                El caso es el escenario de práctica <em>2019 Narcos</em> de Digital Corpora, un corpus forense
+                estandarizado para que cualquier examinador pueda comprobar los mismos valores.
+              </p>
+              <p>
+                El proyecto consistió en examinar la imagen de disco <strong>Narcos-1</strong> con Autopsy,
+                respondiendo veinte preguntas de extracción, interpretación y análisis, separando siempre lo
+                <strong>observado</strong> en el artefacto, la <strong>interpretación</strong> que admite y lo que
+                <strong>no puede confirmarse</strong> sin evidencia adicional.
+              </p>
+              <figure class="evidencia" data-aos="fade-up">
+                <a href="assets/img/evidencias/parcial3/proyecto3-verificacion.png" class="glightbox" data-gallery="proyecto3" data-title="Verificación de la imagen forense" data-description="Hashes MD5 y SHA-1 verificados en el registro de adquisición de FTK Imager">
+                  <img src="assets/img/evidencias/parcial3/proyecto3-verificacion.png" alt="Registro de adquisición de FTK Imager con los hashes MD5 y SHA-1 marcados como verified" loading="lazy">
+                </a>
+                <figcaption>Registro de FTK Imager: los hashes MD5 y SHA-1 de la imagen coinciden (verified), lo que respalda la cadena de custodia</figcaption>
+              </figure>
+            </div>
+
+            <aside class="pr-panel">
+              <h3><i class="bi bi-journal-bookmark"></i> Ficha técnica</h3>
+              <ul class="pr-ficha">
+                <li><span class="k">Caso</span><span class="v">2019 Narcos (Digital Corpora)</span></li>
+                <li><span class="k">Equipo</span><span class="v">SK-DESKTOP · Windows 10 Pro 1809</span></li>
+                <li><span class="k">Perfil</span><span class="v">C:\Users\Steve</span></li>
+                <li><span class="k">Metodología</span><span class="v">Niveles de actividad: descarga → instalación → ejecución → uso efectivo</span></li>
+                <li><span class="k">Verificación</span><span class="v">MD5/SHA-1 de las 15 partes del comprimido y del registro FTK Imager</span></li>
+              </ul>
+            </aside>
+          </section>
+
+          <div class="pr-regla"></div>
+
+          <!-- ---------- HALLAZGOS CLAVE ---------- -->
+          <section>
+            <div class="pr-bloque" style="margin-bottom:18px;">
+              <h2><span class="pr-num">II.</span> Hallazgos clave</h2>
+              <p>El resumen ejecutivo del informe: qué prueba cada hallazgo y qué, con la misma evidencia, no puede afirmarse todavía.</p>
+            </div>
+
+            <div class="tabla-envoltura">
+              <table>
+                <thead>
+                  <tr><th>Hallazgo</th><th>Qué demuestra</th><th>Qué no demuestra</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>flightbookings.PNG: cotización BNE→WLG para dos adultos el 16/02/2019</td>
+                    <td>La información de un viaje Brisbane–Wellington para dos personas estaba guardada en Documents\Misc</td>
+                    <td>Que el boleto se haya comprado ni quiénes viajaron</td>
+                  </tr>
+                  <tr>
+                    <td>airport crystals.jpg, Method run.jpg y dropoff.jpg: recortes de Google Maps</td>
+                    <td>Se hicieron capturas de la ruta aeropuerto–Petone–Eastbourne, de un recorrido desde «Home» y de la biblioteca de Eastbourne</td>
+                    <td>Quién estaba frente al equipo ni si las rutas se recorrieron</td>
+                  </tr>
+                  <tr>
+                    <td>Búsquedas «cutting drugs» y «drug paraphernalia»</td>
+                    <td>Desde la cuenta Steve se buscó información sobre cortar drogas y parafernalia</td>
+                    <td>Con qué propósito se hicieron</td>
+                  </tr>
+                  <tr>
+                    <td>Discord descargado, instalado y ejecutado del 29/01 al 02/02</td>
+                    <td>Uso repetido del cliente durante todo el periodo (Prefetch y Timeline)</td>
+                    <td>Contenido de las conversaciones ni interlocutores</td>
+                  </tr>
+                  <tr>
+                    <td>TrueCrypt 7.1a, Image Steganography 1.5.2 y CCleaner 5.52</td>
+                    <td>Las herramientas se instalaron y, TrueCrypt e Image Steganography, se ejecutaron</td>
+                    <td>Que se haya cifrado u ocultado algo: no se halló un archivo de salida</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p>
+              <strong>Conclusión del resumen ejecutivo:</strong> el equipo contiene la logística completa del caso
+              (origen Brisbane, llegada a Wellington, ruta por Petone y punto de entrega en Eastbourne), búsquedas
+              sobre drogas y herramientas para cifrar, ocultar y borrar información, todo desde la cuenta Steve. Esto
+              vincula el dispositivo con la planeación del ingreso, aunque el disco por sí solo no identifica a la
+              persona que lo operaba ni prueba que se ocultaran datos.
+            </p>
+          </section>
+
+          <div class="pr-regla"></div>
+
+          <!-- ---------- RETOS ENFRENTADOS ---------- -->
+          <section>
+            <div class="pr-bloque" style="margin-bottom:18px;">
+              <h2><span class="pr-num">III.</span> Retos del análisis</h2>
+              <p>Antes de responder cualquier pregunta hubo que fijar criterios, porque Autopsy no es neutral: cómo convertir horas, cuándo confiar en una vista y qué nivel de actividad prueba realmente cada artefacto.</p>
+            </div>
+
+            <div class="pr-conceptos">
+              <div class="pr-concepto"><i class="bi bi-clock-history"></i><div><h4>Dos zonas horarias a la vez</h4><p>Autopsy se configuró en la zona del examinador (CST, UTC−6), pero el caso pide NZDT (UTC+13): cada hora se convirtió sumando 19 horas y se reportó en ambos valores.</p></div></div>
+              <div class="pr-concepto"><i class="bi bi-exclamation-diamond"></i><div><h4>Vistas desfasadas de Autopsy</h4><p>El analizador de Microsoft Edge muestra horas 6 h antes, e Installed Programs 6 h después que el resto. Solo al comparar con la MFT y el Prefetch se detectó el error.</p></div></div>
+              <div class="pr-concepto"><i class="bi bi-layers"></i><div><h4>Cuatro niveles de actividad</h4><p>Descarga, instalación, ejecución y uso efectivo no se implican entre sí: TrueCrypt se ejecutó, pero ningún nivel posterior (un contenedor cifrado) quedó demostrado.</p></div></div>
+              <div class="pr-concepto"><i class="bi bi-person-x"></i><div><h4>Cuenta no es persona</h4><p>Todo lo registrado en el perfil Steve identifica la cuenta utilizada, nunca a quien estaba frente al teclado; esa distinción se sostuvo en cada una de las veinte respuestas.</p></div></div>
+              <div class="pr-concepto"><i class="bi bi-link-45deg"></i><div><h4>Cruzar artefactos, no leerlos aislados</h4><p>El flujo :Zone.Identifier, por sí solo, es una cadena de texto; cruzado con Windows Timeline y la MFT reveló que dos imágenes se crearon mientras Snip &amp; Sketch estaba abierto.</p></div></div>
+            </div>
+          </section>
+
+          <div class="pr-regla"></div>
+
+          <!-- ---------- LA LOGÍSTICA DEL CASO ---------- -->
+          <section>
+            <div class="pr-bloque" style="margin-bottom:18px;">
+              <h2><span class="pr-num">IV.</span> La logística del caso</h2>
+              <p>
+                El sistema operativo (Windows 10 Pro) se instaló un día antes de la actividad relevante, y veinte
+                minutos después se creó el único perfil del equipo, Steve. A partir de ahí, tres imágenes guardadas
+                en Documents\Misc reconstruyen el trayecto completo.
+              </p>
+            </div>
+
+            <figure class="evidencia pr-figura-centrada" data-aos="fade-up">
+              <a href="assets/img/evidencias/parcial3/proyecto3-sistema.png" class="glightbox" data-gallery="proyecto3" data-title="Operating System Information" data-description="SK-DESKTOP, Windows 10 Pro, AMD64, propietario Steve">
+                <img src="assets/img/evidencias/parcial3/proyecto3-sistema.png" alt="Operating System Information mostrando SK-DESKTOP, Windows 10 Pro, AMD64 y el propietario Steve" loading="lazy">
+              </a>
+              <figcaption>Operating System Information: SK-DESKTOP, Windows 10 Pro, propietario Steve</figcaption>
+            </figure>
+
+            <div class="rejilla rejilla-2 mt-3">
+              <figure class="evidencia" data-aos="fade-up">
+                <a href="assets/img/evidencias/parcial3/proyecto3-airport-crystals.jpeg" class="glightbox" data-gallery="proyecto3" data-title="airport crystals.jpg" data-description="Ruta de Google Maps: aeropuerto de Wellington → Petone → Eastbourne">
+                  <img src="assets/img/evidencias/parcial3/proyecto3-airport-crystals.jpeg" alt="Recorte de Google Maps con la ruta del aeropuerto de Wellington a Eastbourne pasando por Petone" loading="lazy">
+                </a>
+                <figcaption>airport crystals.jpg: ruta aeropuerto → Petone → Eastbourne (47 min, 31.6 km)</figcaption>
+              </figure>
+              <figure class="evidencia" data-aos="fade-up">
+                <a href="assets/img/evidencias/parcial3/proyecto3-method-run.jpeg" class="glightbox" data-gallery="proyecto3" data-title="Method run.jpg" data-description="Recorrido anotado a mano como «Home» en Eastbourne">
+                  <img src="assets/img/evidencias/parcial3/proyecto3-method-run.jpeg" alt="Recorte de Google Maps con un recorrido de 54 minutos que termina en un punto anotado a mano como Home, en Eastbourne" loading="lazy">
+                </a>
+                <figcaption>Method run.jpg: recorrido de 54 min hacia un punto anotado a mano como «Home», en Eastbourne</figcaption>
+              </figure>
+            </div>
+
+            <p>
+              Ambas imágenes se crearon mientras <strong>Snip &amp; Sketch</strong> estaba en uso, con cuatro minutos
+              de diferencia entre una y otra: las rutas se consultaron, recortaron y guardaron con nombres
+              descriptivos en una misma sesión. «Crystals» es una forma coloquial de nombrar la metanfetamina,
+              aunque esto es una lectura del nombre del archivo, no una prueba.
+            </p>
+
+            <figure class="evidencia pr-figura-centrada" data-aos="fade-up">
+              <a href="assets/img/evidencias/parcial3/proyecto3-timeline.jpeg" class="glightbox" data-gallery="proyecto3" data-title="Windows Timeline (ActivitiesCache.db)" data-description="Snip & Sketch en uso justo cuando se crean las dos imágenes de ruta, con Discord abierto el mismo día">
+                <img src="assets/img/evidencias/parcial3/proyecto3-timeline.jpeg" alt="Consulta SQLite a ActivitiesCache.db mostrando Snip and Sketch en uso a las 10:20 y 10:24, y Discord en uso el mismo día" loading="lazy">
+              </a>
+              <figcaption>Windows Timeline (ActivitiesCache.db): Snip &amp; Sketch en uso a las 10:20 y 10:24 del 31/01, el mismo día que Discord</figcaption>
+            </figure>
+
+            <div class="rejilla rejilla-2 mt-3">
+              <figure class="evidencia" data-aos="fade-up">
+                <a href="assets/img/evidencias/parcial3/proyecto3-dropoff.png" class="glightbox" data-gallery="proyecto3" data-title="dropoff.jpg" data-description="Ficha de Google Maps de la Eastbourne Library">
+                  <img src="assets/img/evidencias/parcial3/proyecto3-dropoff.png" alt="Ficha de Google Maps de la biblioteca de Eastbourne (Eastbourne Library)" loading="lazy">
+                </a>
+                <figcaption>dropoff.jpg: ficha de la Eastbourne Library, uno de los dos puntos de entrega declarados</figcaption>
+              </figure>
+              <figure class="evidencia" data-aos="fade-up">
+                <a href="assets/img/evidencias/parcial3/proyecto3-flightbookings.png" class="glightbox" data-gallery="proyecto3" data-title="flightbookings.PNG" data-description="Cotización de vuelo Brisbane–Wellington para dos adultos">
+                  <img src="assets/img/evidencias/parcial3/proyecto3-flightbookings.png" alt="Cotización de vuelo de Virgin Australia de Brisbane a Wellington el 16 de febrero de 2019 para dos adultos" loading="lazy">
+                </a>
+                <figcaption>flightbookings.PNG: cotización Brisbane–Wellington para dos adultos, AU$1,327.82 (16/02/2019)</figcaption>
+              </figure>
+            </div>
+
+            <p>
+              Las tres imágenes de viaje comparten el mismo último acceso (2019-02-02 15:31:06 NZDT), lo que sugiere
+              una sola revisión conjunta. El <code>Zone.Identifier</code> de flightbookings.PNG registra que llegó
+              como adjunto de <code>cdn.discordapp.com</code>, con el nombre original <strong>Steve_K.PNG</strong>:
+              las mismas iniciales del investigado y del nombre del equipo.
+            </p>
+          </section>
+
+          <div class="pr-regla"></div>
+
+          <!-- ---------- DISCORD, BÚSQUEDAS Y HERRAMIENTAS ---------- -->
+          <section>
+            <div class="pr-bloque" style="margin-bottom:18px;">
+              <h2><span class="pr-num">V.</span> El canal, las búsquedas y las herramientas</h2>
+              <p>
+                El historial de navegación combinado de Chrome y Edge (994 registros) muestra, en el mismo barrido,
+                cómo se instaló el canal de comunicación y qué se buscaba desde la misma cuenta.
+              </p>
+            </div>
+
+            <figure class="evidencia pr-figura-centrada" data-aos="fade-up">
+              <a href="assets/img/evidencias/parcial3/proyecto3-websearch.png" class="glightbox" data-gallery="proyecto3" data-title="Web Search" data-description="Búsquedas «cutting drugs» y «download discord»">
+                <img src="assets/img/evidencias/parcial3/proyecto3-websearch.png" alt="Listado de Web Search en Autopsy mostrando las búsquedas cutting drugs y download discord" loading="lazy">
+              </a>
+              <figcaption>Web Search: «download discord» y «cutting drugs», desde la cuenta Steve</figcaption>
+            </figure>
+
+            <p>
+              Discord se buscó, descargó e instaló en poco más de un minuto el 29 de enero, y se ejecutó
+              repetidamente hasta el 2 de febrero (Prefetch y Windows Timeline). Por ese canal llegó la cotización
+              del vuelo. En la misma vista aparecen además «drug paraphernalia» y búsquedas sobre bares en
+              Wellington, consistentes con los días previos al vuelo cotizado.
+            </p>
+
+            <figure class="evidencia pr-figura-centrada" data-aos="fade-up">
+              <a href="assets/img/evidencias/parcial3/proyecto3-downloads-misc.png" class="glightbox" data-gallery="proyecto3" data-title="Downloads\Misc" data-description="DiscordSetup.exe y BNE.png, descargada &quot;About:Internet&quot;, en la misma carpeta">
+                <img src="assets/img/evidencias/parcial3/proyecto3-downloads-misc.png" alt="Carpeta Downloads Misc mostrando DiscordSetup.exe y BNE.png juntos, con el Zone.Identifier de BNE.png" loading="lazy">
+              </a>
+              <figcaption>Downloads\Misc: DiscordSetup.exe y BNE.png (origen genérico «about:internet») en la misma carpeta de descargas</figcaption>
+            </figure>
+
+            <p>
+              En cuatro días el equipo reunió además tres capacidades: cifrar volúmenes (TrueCrypt), ocultar datos
+              en imágenes (Image Steganography) y borrar rastros (CCleaner).
+            </p>
+
+            <div class="rejilla rejilla-2 mt-3">
+              <figure class="evidencia" data-aos="fade-up">
+                <a href="assets/img/evidencias/parcial3/proyecto3-installed.png" class="glightbox" data-gallery="proyecto3" data-title="Installed Programs" data-description="TrueCrypt v.7.1a y CCleaner v.5.52 instalados">
+                  <img src="assets/img/evidencias/parcial3/proyecto3-installed.png" alt="Installed Programs en Autopsy mostrando TrueCrypt v.7.1a entre los programas instalados" loading="lazy">
+                </a>
+                <figcaption>Installed Programs: TrueCrypt v.7.1a, junto a CCleaner v.5.52</figcaption>
+              </figure>
+              <figure class="evidencia" data-aos="fade-up">
+                <a href="assets/img/evidencias/parcial3/proyecto3-prefetch.png" class="glightbox" data-gallery="proyecto3" data-title="Run Programs (Prefetch)" data-description="Ejecución de TrueCrypt Setup, TrueCrypt.exe y TrueCrypt Format">
+                  <img src="assets/img/evidencias/parcial3/proyecto3-prefetch.png" alt="Run Programs en Autopsy mostrando el Prefetch de TrueCrypt Setup, TrueCrypt.exe y TrueCrypt Format" loading="lazy">
+                </a>
+                <figcaption>Prefetch: el instalador, TrueCrypt.exe y el asistente Format se ejecutaron el 30/01</figcaption>
+              </figure>
+            </div>
+
+            <p>
+              <strong>Límite de esta evidencia:</strong> ejecutar un programa no prueba que produjera un resultado.
+              No se identificó un contenedor cifrado de TrueCrypt, ni un archivo de salida de Image Steganography, ni
+              se sabe qué eliminó CCleaner. BNE.png (4.2 MB, descargada a las 13:13:19 del 1 de febrero) es la
+              primera candidata a contener información oculta, porque Image Steganography se descargó y ejecutó
+              tres minutos después.
+            </p>
+          </section>
+
+          <div class="pr-regla"></div>
+
+          <!-- ---------- LÍNEA DE TIEMPO ---------- -->
+          <section>
+            <div class="pr-bloque" style="margin-bottom:18px;">
+              <h2><span class="pr-num">VI.</span> Línea de tiempo (NZDT)</h2>
+              <p>La actividad se concentra en cinco días y sigue un orden lógico: preparar el canal, buscar información, reunir herramientas de protección, trazar rutas, recibir el viaje y documentar la entrega.</p>
+            </div>
+
+            <div class="tabla-envoltura">
+              <table>
+                <thead>
+                  <tr><th>Fecha y hora</th><th>Evento</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>29/01 08:15</td><td>Instalación de Windows 10 Pro</td></tr>
+                  <tr><td>29/01 09:56</td><td>Búsqueda, descarga e instalación de Discord</td></tr>
+                  <tr><td>29/01 12:00</td><td>Búsqueda «cutting drugs» (Edge)</td></tr>
+                  <tr><td>30/01 12:27 – 12:41</td><td>Descarga, instalación y ejecución de TrueCrypt; instalación de CCleaner</td></tr>
+                  <tr><td>31/01 10:21 – 10:25</td><td>Recorte de Method run.jpg y airport crystals.jpg con Snip &amp; Sketch</td></tr>
+                  <tr><td>31/01 15:57</td><td>Búsqueda «drug paraphernalia» (Chrome)</td></tr>
+                  <tr><td>01/02 13:13 – 13:16</td><td>Llega BNE.png; descarga y ejecución de Image Steganography</td></tr>
+                  <tr><td>02/02 14:06</td><td>Recorte de dropoff.jpg (Eastbourne Library)</td></tr>
+                  <tr><td>02/02 15:28 – 15:31</td><td>Se guarda flightbookings.PNG (adjunto de Discord) y último acceso conjunto a las tres imágenes de viaje</td></tr>
+                  <tr><td>16/02/2019</td><td>Fecha del vuelo BNE→WLG cotizado</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <div class="pr-regla"></div>
+
+          <!-- ---------- HIPÓTESIS Y SIGUIENTES PASOS ---------- -->
+          <section class="pr-grid">
+            <div class="pr-bloque">
+              <h2><span class="pr-num">VII.</span> Hipótesis y explicación alternativa</h2>
+              <p>
+                <strong>Hipótesis principal:</strong> desde la cuenta Steve, SK-DESKTOP se usó para preparar y
+                coordinar el ingreso y la entrega investigados: recibió por Discord la cotización de un vuelo
+                Brisbane–Wellington para dos personas, trazó las rutas entre el aeropuerto, Petone y Eastbourne,
+                documentó el punto de entrega, buscó información sobre cortar drogas y se equipó con herramientas
+                para cifrar, ocultar y eliminar información.
+              </p>
+              <p>
+                <strong>Explicación alternativa:</strong> los mismos artefactos admiten una lectura lícita —cotizar
+                un vuelo sin comprarlo, buscar rutas o una biblioteca son actividades comunes, y TrueCrypt, CCleaner
+                e Image Steganography son programas legales que se usan por privacidad o curiosidad—. Esta
+                explicación pierde fuerza ante la coincidencia de fechas, lugares y número de viajeros, pero el
+                disco por sí solo no la descarta.
+              </p>
+            </div>
+
+            <aside class="pr-panel">
+              <h3><i class="bi bi-list-check"></i> Siguientes pasos</h3>
+              <ul class="pr-ficha">
+                <li><span class="k">Memoria RAM</span><span class="v">Analizar el volcado incluido con Volatility: procesos, mensajes, contraseñas</span></li>
+                <li><span class="k">Estegoanálisis</span><span class="v">Comparar BNE.png con su original público y procesarla con Image Steganography</span></li>
+                <li><span class="k">Discord verificable</span><span class="v">Caché, Local Storage y requerimiento legal a Discord por el adjunto Steve_K.PNG</span></li>
+                <li><span class="k">Contenedores cifrados</span><span class="v">Buscar archivos de alta entropía y rastros de montaje de volúmenes TrueCrypt</span></li>
+                <li><span class="k">Correlación externa</span><span class="v">Registros de la aerolínea y dispositivos de los detenidos</span></li>
+              </ul>
+            </aside>
+          </section>
+
+          <div class="pr-regla"></div>
+
+          <!-- ---------- DOCUMENTO DEL PROYECTO ---------- -->
+          <section>
+            <div class="pr-bloque" style="margin-bottom:18px;">
+              <h2><span class="pr-num">VIII.</span> Documento del proyecto</h2>
+              <p>El informe forense completo, con las veinte preguntas respondidas, sus capturas y fundamentos.</p>
+            </div>
+
+            <div class="pr-descargas">
+              <a class="pr-descarga" href="assets/pdf/parcial3/ProyectoP3.pdf" download>
+                <i class="bi bi-file-earmark-text"></i>
+                <h4>PR03 — Operación Narcos</h4>
+                <p>Informe forense completo: extracción, interpretación y línea de tiempo del caso</p>
+                <span class="pr-descarga-cta">Descargar PDF <i class="bi bi-arrow-down-circle"></i></span>
+              </a>
+            </div>
+          </section>
+
+          <div class="pr-regla"></div>
+
+          <!-- ---------- CONCLUSIÓN ---------- -->
+          <section class="pr-bloque">
+            <h2><span class="pr-num">IX.</span> Conclusión</h2>
+            <p>
+              El examen de Narcos-1 mostró que la computadora SK-DESKTOP, con un único perfil, concentra en cinco
+              días la logística del caso: una cotización de vuelo recibida por Discord, recortes de rutas entre el
+              aeropuerto, Petone y Eastbourne, la ficha de la biblioteca de Eastbourne, búsquedas sobre cortar drogas
+              y parafernalia, y la instalación de herramientas para cifrar, ocultar y borrar información.
+            </p>
+            <p>
+              El valor de la evidencia estuvo en cruzar artefactos, no en leerlos aislados: el
+              <code>Zone.Identifier</code> reveló de dónde salió cada imagen, Windows Timeline confirmó qué
+              aplicación estaba abierta al crearlas, y el Prefetch distinguió entre instalar y ejecutar. También
+              enseñó a desconfiar de una sola vista, porque dos analizadores de Autopsy mostraban horas desfasadas
+              seis horas, y solo compararlas con la MFT permitió detectar el error. El disco prueba lo que hizo la
+              <strong>cuenta</strong>, no quién la usaba, y no demuestra que se cifrara u ocultara información: la
+              memoria RAM, los datos de Discord y los registros de la aerolínea son lo que permitiría pasar de la
+              vinculación a la prueba de participación.
+            </p>
+          </section>
+
+        </div><!-- /.pr-shell -->
+
+      </div>
+    </main>
+
+    <div id="footer-container"></div>
+  </div>
+
+  <a href="#" id="subir" class="subir" aria-label="Volver arriba">
+    <i class="bi bi-arrow-up-short" aria-hidden="true"></i>
+  </a>
+
+  <script src="assets/vendor/aos/aos.js"></script>
+  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
+  <script src="assets/js/portafolio-data.js"></script>
+  <script src="assets/js/site.js"></script>
+  <script src="assets/js/vendor-fallback.js"></script>
+
+</body>
+
+</html>
