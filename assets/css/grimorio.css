@@ -44,6 +44,7 @@
   --color-gold-soft: #e3c88b;
   --color-accent: #3fd8b5;
   --color-magic: #8b6ceb;
+  --color-magic-soft: #b3a1f2;
   --color-text: #e2e4f0;
   --color-text-muted: #a7aec6;
   --color-border: rgba(201, 168, 106, 0.30);
@@ -1722,6 +1723,7 @@ tbody tr:hover { background: rgba(139, 108, 235, 0.07); }
 
 /* La página del proyecto ocupa todo el ancho y tapa el fondo decorativo */
 .proyecto-page .contenedor{max-width:none; padding-left:clamp(8px,1.6vw,20px); padding-right:clamp(8px,1.6vw,20px);}
+.indice-page .contenedor{max-width:none; padding-left:clamp(8px,1.6vw,20px); padding-right:clamp(8px,1.6vw,20px);}
 .proyecto-page .fondo-magico::before,
 .proyecto-page .fondo-magico::after{display:none;}
 /* Imagen de evidencia dentro del detalle de la fase */
@@ -1808,3 +1810,122 @@ tbody tr:hover { background: rgba(139, 108, 235, 0.07); }
 .glightbox-clean .gslide-title{color:var(--color-parchment) !important;font-family:var(--font-display) !important;}
 .glightbox-clean .gslide-desc{color:var(--color-text-muted) !important;}
 .glightbox-clean .gdesc-inner{border-top:1px solid var(--color-border-soft);}
+
+/* =========================================================================
+   26. ÍNDICE DEL PORTAFOLIO (.idx-*)
+   ========================================================================= */
+
+/* Encabezado: sin la línea inferior de .cabecera-tomo; título con rayas
+   moradas a los costados y subtítulo en cursiva, estilo "ex libris". */
+.indice-page .cabecera-tomo { border-bottom: none; padding-bottom: var(--space-2); }
+.indice-page .cabecera-tomo h1 {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.1rem;
+}
+.indice-page .cabecera-tomo h1::before,
+.indice-page .cabecera-tomo h1::after {
+  content: "";
+  width: clamp(28px, 5vw, 56px);
+  height: 1px;
+  background: var(--color-magic);
+  opacity: 0.7;
+}
+.indice-page .cabecera-tomo .subtitulo {
+  font-family: var(--font-literary);
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--color-text-muted);
+}
+.indice-page .idx-intro { padding-top: var(--space-2); padding-bottom: var(--space-2); }
+
+.idx-grupo { margin-bottom: var(--space-4); }
+.idx-grupo-cabecera {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0.9rem var(--space-3);
+  margin-bottom: var(--space-3);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(100deg, rgba(139, 108, 235, 0.20), transparent 70%);
+  border: 1px solid var(--color-border-soft);
+  border-left: 3px solid var(--color-magic);
+}
+.idx-grupo-icono {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--color-surface-solid);
+  border: 1px solid rgba(139, 108, 235, 0.4);
+  color: var(--color-magic);
+  font-size: 1.15rem;
+}
+.idx-grupo-cabecera h2 { margin: 0; font-size: var(--fs-h3); }
+.idx-grupo-cabecera p { margin: 0.2rem 0 0; color: var(--color-text-muted); font-size: 0.86rem; }
+
+.idx-rejilla { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--space-3); }
+
+.idx-tarjeta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: var(--space-3);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-soft);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+}
+.idx-tarjeta:hover {
+  transform: translateY(-4px);
+  border-color: var(--color-magic);
+  box-shadow: var(--shadow-card), 0 0 24px -6px rgba(139, 108, 235, 0.55);
+}
+.idx-tarjeta-cab { display: flex; align-items: center; justify-content: space-between; }
+.idx-badge {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--radius-pill);
+  background: rgba(139, 108, 235, 0.16);
+  border: 1px solid rgba(139, 108, 235, 0.4);
+  color: var(--color-magic-soft);
+  font-family: var(--font-body);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.idx-tarjeta-icono { color: var(--color-magic); opacity: 0.8; font-size: 1.1rem; }
+.idx-tarjeta h3 { margin: 0; font-size: 1.02rem; line-height: 1.35; }
+.idx-tarjeta p { margin: 0; color: var(--color-text-muted); font-size: 0.86rem; line-height: 1.5; }
+.idx-boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  margin-top: auto;
+  padding: 0.5rem 1.1rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(139, 108, 235, 0.35);
+  color: var(--color-magic-soft);
+  background: rgba(139, 108, 235, 0.1);
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 600;
+  align-self: flex-start;
+  transition: border-color var(--transition), background var(--transition), color var(--transition), transform var(--transition);
+}
+.idx-boton i { transition: transform var(--transition); }
+.idx-tarjeta:hover .idx-boton { border-color: var(--color-magic); background: rgba(139, 108, 235, 0.2); color: var(--color-parchment); }
+.idx-tarjeta:hover .idx-boton i { transform: translateX(3px); }
+
+@media (max-width: 640px) {
+  .idx-grupo-cabecera { padding: 0.75rem var(--space-2); }
+  .indice-page .cabecera-tomo h1 { gap: 0.6rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .idx-tarjeta, .idx-boton, .idx-boton i { transition: none; }
+}

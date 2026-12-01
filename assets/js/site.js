@@ -112,6 +112,15 @@
         "</a>" +
       "</li>";
 
+    // Índice del Portafolio
+    html +=
+      "<li>" +
+        '<a class="indice-enlace' + (esPaginaActual("indice-portafolio.html") ? " activo" : "") + '" href="' + ruta("indice-portafolio.html") + '"' +
+        (esPaginaActual("indice-portafolio.html") ? ' aria-current="page"' : "") + ">" +
+          '<i class="bi bi-ui-checks-grid" aria-hidden="true"></i><span>Índice-Portafolio</span>' +
+        "</a>" +
+      "</li>";
+
     // Parciales (con submenú de actividades)
     datos.parciales.forEach(function (parcial, i) {
       var idSub = "submenu-parcial-" + parcial.numero;
